@@ -1,0 +1,380 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: backend-alerts
+      folder: Backend Alerts
+      interval: 1m
+      rules:
+        - uid: ffx56wwlm9c74c
+          title: Prod 5xx Error Rate
+          condition: C
+          data:
+            - refId: A
+              queryType: instant
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: P8E80F9AEF21F6940
+              model:
+                expr: sum(count_over_time({service="backend", environment="prod"} | json route, statusCode, durationMs | route != "" | statusCode >= 500 [5m]))
+                intervalMs: 1000
+                maxDataPoints: 43200
+                queryType: instant
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 5
+                        type: gt
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 1m
+          annotations:
+            description: 'Open the Backend API dashboard: /d/backend-api/backend-api?var-env=prod'
+            summary: Prod 5xx error count exceeded 5 in the last 5 minutes
+          labels:
+            severity: critical
+          isPaused: false
+        - uid: efx56yig23xtsc
+          title: Prod P95 Latency
+          condition: C
+          data:
+            - refId: A
+              queryType: instant
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: P8E80F9AEF21F6940
+              model:
+                expr: quantile_over_time(0.95, {service="backend", environment="prod"} | json route, statusCode, durationMs | route != "" | unwrap durationMs | __error__="" [5m]) by (environment)
+                intervalMs: 1000
+                maxDataPoints: 43200
+                queryType: instant
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 2000
+                        type: gt
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 5m
+          annotations:
+            description: 'Open the Backend API dashboard: /d/backend-api/backend-api?var-env=prod'
+            summary: Prod P95 response time exceeded 2s over the last 5 minutes
+          labels:
+            severity: warning
+          isPaused: false
+        - uid: eg3hzam310a2of
+          title: Prod Error Logs
+          condition: C
+          data:
+            - refId: A
+              queryType: instant
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: P8E80F9AEF21F6940
+              model:
+                expr: sum(count_over_time({service="backend", environment="prod", level=~"error|critical"} [5m]))
+                intervalMs: 1000
+                maxDataPoints: 43200
+                queryType: instant
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 10
+                        type: gt
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          annotations:
+            description: 'Covers HTTP errors and background jobs. Check the "Server errors" panel: /d/backend-api/backend-api?var-env=prod'
+            summary: Prod backend wrote more than 10 error logs in the last 5 minutes
+          labels:
+            severity: critical
+          isPaused: false
+        - uid: ag3i29zutf2m8b
+          title: Prod DB Connections High
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: bfz7ohyxabf9cf
+              model:
+                editorMode: code
+                format: table
+                intervalMs: 1000
+                maxDataPoints: 43200
+                rawQuery: true
+                rawSql: select round(100.0 * count(*) / (current_setting('max_connections')::int - current_setting('superuser_reserved_connections')::int), 1) as value from pg_stat_activity where datname is not null
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 80
+                        type: gt
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 2m
+          annotations:
+            description: 'New connections start failing near 100%. Check the Prod database dashboard: /d/efz7p6k1h6dq8d/prod-database'
+            summary: Prod database is using more than 80% of its connections
+          labels:
+            severity: critical
+          isPaused: false
+        - uid: bg3i2a09itjwge
+          title: Prod Queue Backlog
+          condition: C
+          data:
+            - refId: Q0
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:notification:wait
+                refId: Q0
+                type: cli
+            - refId: Q1
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:booking:wait
+                refId: Q1
+                type: cli
+            - refId: Q2
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:package:wait
+                refId: Q2
+                type: cli
+            - refId: Q3
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:agency:wait
+                refId: Q3
+                type: cli
+            - refId: Q4
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:translation:wait
+                refId: Q4
+                type: cli
+            - refId: Q5
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:proposal-translation:wait
+                refId: Q5
+                type: cli
+            - refId: Q6
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:proposal-evaluation:wait
+                refId: Q6
+                type: cli
+            - refId: Q7
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:proposal-title:wait
+                refId: Q7
+                type: cli
+            - refId: Q8
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:city:wait
+                refId: Q8
+                type: cli
+            - refId: Q9
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:email:wait
+                refId: Q9
+                type: cli
+            - refId: Q10
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:respondio:wait
+                refId: Q10
+                type: cli
+            - refId: Q11
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:package-pdf-export:wait
+                refId: Q11
+                type: cli
+            - refId: Q12
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:wallet:wait
+                refId: Q12
+                type: cli
+            - refId: Q13
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:crm:wait
+                refId: Q13
+                type: cli
+            - refId: Q14
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:assistant:wait
+                refId: Q14
+                type: cli
+            - refId: Q15
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:assistant-voice:wait
+                refId: Q15
+                type: cli
+            - refId: Q16
+              relativeTimeRange:
+                from: 300
+                to: 0
+              datasourceUid: dg3i1bk5z1zb4c
+              model:
+                intervalMs: 1000
+                maxDataPoints: 43200
+                query: LLEN bull:delayed-tasks:wait
+                refId: Q16
+                type: cli
+            - refId: S
+              datasourceUid: __expr__
+              model:
+                expression: $$Q0 + $$Q1 + $$Q2 + $$Q3 + $$Q4 + $$Q5 + $$Q6 + $$Q7 + $$Q8 + $$Q9 + $$Q10 + $$Q11 + $$Q12 + $$Q13 + $$Q14 + $$Q15 + $$Q16
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: S
+                type: math
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 200
+                        type: gt
+                expression: S
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: OK
+          execErrState: Error
+          for: 10m
+          annotations:
+            description: 'Workers are not keeping up or are stuck. Check the Waiting panel: /d/valkey-queues/valkey-and-queues'
+            summary: More than 200 jobs have been waiting in the Bull queues for 10 minutes
+          labels:
+            severity: warning
+          isPaused: false

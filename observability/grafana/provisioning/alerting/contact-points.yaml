@@ -1,0 +1,22 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: email receiver
+      receivers:
+        - uid: bg3p57rkofugwe
+          type: email
+          settings:
+            addresses: <example@email.com>
+          disableResolveMessage: false
+    - orgId: 1
+      name: slack-backend-alerts
+      receivers:
+        - uid: afx56rsfo9gjkf
+          type: slack
+          settings:
+            text: |-
+                {{ range .Alerts }}{{ .Annotations.summary }}
+                {{ end }}
+            title: '{{ .CommonLabels.alertname }}'
+            url: $SLACK_ALERTS_WEBHOOK_URL
+          disableResolveMessage: false

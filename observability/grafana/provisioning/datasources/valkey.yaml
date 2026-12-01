@@ -1,0 +1,20 @@
+apiVersion: 1
+
+datasources:
+  - name: Valkey (prod)
+    type: redis-datasource
+    uid: dg3i1bk5z1zb4c
+    access: proxy
+    url: $VALKEY_PROD_HOST
+    isDefault: false
+    editable: false
+    jsonData:
+      client: standalone
+      acl: true
+      user: default
+      poolSize: 5
+      timeout: 10
+      tlsAuth: true
+      tlsSkipVerify: false
+    secureJsonData:
+      password: $VALKEY_PROD_PASSWORD

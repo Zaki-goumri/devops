@@ -1,0 +1,2301 @@
+{
+  "panels": [
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Memory Valkey uses now",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^used_memory$/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "memory",
+          "streaming": false,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Memory used",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Max memory before Valkey starts evicting keys (0 = no limit set)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^maxmemory$/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "memory",
+          "streaming": false,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Memory limit",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Open client connections",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 200
+              },
+              {
+                "color": "red",
+                "value": 500
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^connected_clients$/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "clients",
+          "streaming": false,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Clients",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Clients waiting on a blocking command (Bull workers waiting for jobs)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^blocked_clients$/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "clients",
+          "streaming": false,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Blocked clients",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Commands per second right now",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "fixed"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^instantaneous_ops_per_sec$/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "stats",
+          "streaming": false,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Ops / sec",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Keys removed because memory was full, since restart. Anything above 0 can mean lost jobs",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "blue",
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^evicted_keys$/",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "stats",
+          "streaming": false,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Evicted keys",
+      "type": "stat"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 4
+      },
+      "id": 7,
+      "panels": [],
+      "title": "Queues (Bull)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Jobs waiting to run. Growing numbers mean workers cannot keep up",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 500
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q00"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "notification"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q01"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "booking"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q02"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q03"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "agency"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q04"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q05"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q06"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-evaluation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q07"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-title"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q08"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "city"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q09"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "email"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q10"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "respondio"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q11"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package-pdf-export"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q12"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "wallet"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q13"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "crm"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q14"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q15"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant-voice"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q16"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "delayed-tasks"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 6,
+        "x": 0,
+        "y": 5
+      },
+      "id": 8,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:notification:wait",
+          "refId": "Q00",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:booking:wait",
+          "refId": "Q01",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:package:wait",
+          "refId": "Q02",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:agency:wait",
+          "refId": "Q03",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:translation:wait",
+          "refId": "Q04",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:proposal-translation:wait",
+          "refId": "Q05",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:proposal-evaluation:wait",
+          "refId": "Q06",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:proposal-title:wait",
+          "refId": "Q07",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:city:wait",
+          "refId": "Q08",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:email:wait",
+          "refId": "Q09",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:respondio:wait",
+          "refId": "Q10",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:package-pdf-export:wait",
+          "refId": "Q11",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:wallet:wait",
+          "refId": "Q12",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:crm:wait",
+          "refId": "Q13",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:assistant:wait",
+          "refId": "Q14",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:assistant-voice:wait",
+          "refId": "Q15",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:delayed-tasks:wait",
+          "refId": "Q16",
+          "type": "cli"
+        }
+      ],
+      "title": "Waiting",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Jobs running now",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q00"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "notification"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q01"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "booking"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q02"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q03"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "agency"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q04"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q05"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q06"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-evaluation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q07"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-title"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q08"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "city"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q09"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "email"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q10"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "respondio"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q11"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package-pdf-export"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q12"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "wallet"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q13"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "crm"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q14"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q15"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant-voice"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q16"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "delayed-tasks"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 6,
+        "x": 6,
+        "y": 5
+      },
+      "id": 9,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:notification:active",
+          "refId": "Q00",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:booking:active",
+          "refId": "Q01",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:package:active",
+          "refId": "Q02",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:agency:active",
+          "refId": "Q03",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:translation:active",
+          "refId": "Q04",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:proposal-translation:active",
+          "refId": "Q05",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:proposal-evaluation:active",
+          "refId": "Q06",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:proposal-title:active",
+          "refId": "Q07",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:city:active",
+          "refId": "Q08",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:email:active",
+          "refId": "Q09",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:respondio:active",
+          "refId": "Q10",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:package-pdf-export:active",
+          "refId": "Q11",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:wallet:active",
+          "refId": "Q12",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:crm:active",
+          "refId": "Q13",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:assistant:active",
+          "refId": "Q14",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:assistant-voice:active",
+          "refId": "Q15",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "LLEN bull:delayed-tasks:active",
+          "refId": "Q16",
+          "type": "cli"
+        }
+      ],
+      "title": "Active",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Jobs scheduled for later or waiting to retry",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q00"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "notification"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q01"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "booking"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q02"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q03"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "agency"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q04"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q05"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q06"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-evaluation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q07"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-title"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q08"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "city"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q09"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "email"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q10"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "respondio"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q11"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package-pdf-export"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q12"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "wallet"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q13"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "crm"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q14"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q15"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant-voice"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q16"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "delayed-tasks"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 6,
+        "x": 12,
+        "y": 5
+      },
+      "id": 10,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:notification:delayed",
+          "refId": "Q00",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:booking:delayed",
+          "refId": "Q01",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:package:delayed",
+          "refId": "Q02",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:agency:delayed",
+          "refId": "Q03",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:translation:delayed",
+          "refId": "Q04",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:proposal-translation:delayed",
+          "refId": "Q05",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:proposal-evaluation:delayed",
+          "refId": "Q06",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:proposal-title:delayed",
+          "refId": "Q07",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:city:delayed",
+          "refId": "Q08",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:email:delayed",
+          "refId": "Q09",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:respondio:delayed",
+          "refId": "Q10",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:package-pdf-export:delayed",
+          "refId": "Q11",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:wallet:delayed",
+          "refId": "Q12",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:crm:delayed",
+          "refId": "Q13",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:assistant:delayed",
+          "refId": "Q14",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:assistant-voice:delayed",
+          "refId": "Q15",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:delayed-tasks:delayed",
+          "refId": "Q16",
+          "type": "cli"
+        }
+      ],
+      "title": "Delayed",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "description": "Failed jobs kept in Redis (removeOnFail is off, so this only grows until cleaned)",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 20
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q00"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "notification"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q01"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "booking"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q02"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q03"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "agency"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q04"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q05"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-translation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q06"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-evaluation"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q07"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "proposal-title"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q08"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "city"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q09"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "email"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q10"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "respondio"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q11"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "package-pdf-export"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q12"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "wallet"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q13"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "crm"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q14"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q15"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "assistant-voice"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byFrameRefID",
+              "options": "Q16"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "delayed-tasks"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 14,
+        "w": 6,
+        "x": 18,
+        "y": 5
+      },
+      "id": 11,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:notification:failed",
+          "refId": "Q00",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:booking:failed",
+          "refId": "Q01",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:package:failed",
+          "refId": "Q02",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:agency:failed",
+          "refId": "Q03",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:translation:failed",
+          "refId": "Q04",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:proposal-translation:failed",
+          "refId": "Q05",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:proposal-evaluation:failed",
+          "refId": "Q06",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:proposal-title:failed",
+          "refId": "Q07",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:city:failed",
+          "refId": "Q08",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:email:failed",
+          "refId": "Q09",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:respondio:failed",
+          "refId": "Q10",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:package-pdf-export:failed",
+          "refId": "Q11",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:wallet:failed",
+          "refId": "Q12",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:crm:failed",
+          "refId": "Q13",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:assistant:failed",
+          "refId": "Q14",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:assistant-voice:failed",
+          "refId": "Q15",
+          "type": "cli"
+        },
+        {
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "query": "ZCARD bull:delayed-tasks:failed",
+          "refId": "Q16",
+          "type": "cli"
+        }
+      ],
+      "title": "Failed",
+      "type": "bargauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 19
+      },
+      "id": 12,
+      "panels": [],
+      "title": "Live (fills while the dashboard is open)",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "ops"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 20
+      },
+      "id": 13,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "stats",
+          "streaming": true,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Ops per second",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "^(time|instantaneous_ops_per_sec)$"
+            }
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "number",
+                "targetField": "instantaneous_ops_per_sec"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 20
+      },
+      "id": 14,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "memory",
+          "streaming": true,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Memory",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "^(time|used_memory|used_memory_rss)$"
+            }
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "number",
+                "targetField": "used_memory"
+              },
+              {
+                "destinationType": "number",
+                "targetField": "used_memory_rss"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "redis-datasource",
+        "uid": "dg3i1bk5z1zb4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 10,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 20
+      },
+      "id": 15,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "command": "info",
+          "datasource": {
+            "type": "redis-datasource",
+            "uid": "dg3i1bk5z1zb4c"
+          },
+          "refId": "A",
+          "section": "clients",
+          "streaming": true,
+          "streamingCapacity": 360,
+          "streamingInterval": 10000,
+          "type": "command"
+        }
+      ],
+      "title": "Clients",
+      "transformations": [
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "pattern": "^(time|connected_clients|blocked_clients)$"
+            }
+          }
+        },
+        {
+          "id": "convertFieldType",
+          "options": {
+            "conversions": [
+              {
+                "destinationType": "number",
+                "targetField": "connected_clients"
+              },
+              {
+                "destinationType": "number",
+                "targetField": "blocked_clients"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": [
+    "redis"
+  ],
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "timezone": "browser",
+  "title": "Valkey & queues",
+  "uid": "valkey-queues"
+}
